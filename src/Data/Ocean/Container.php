@@ -26,7 +26,7 @@ final class Container
     {
         return new self(
             number: (string) $data['number'],
-            status: ContainerStatus::from((string) $data['status']),
+            status: ContainerStatus::tryFrom((string) ($data['status'] ?? '')) ?? ContainerStatus::Unknown,
             size: isset($data['size']) ? (int) $data['size'] : null,
             type: isset($data['type']) ? (string) $data['type'] : null,
             movements: array_map(fn ($m) => Movement::fromArray((array) $m), (array) ($data['movements'] ?? [])),

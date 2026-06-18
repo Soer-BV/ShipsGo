@@ -44,7 +44,7 @@ final class ShipmentSummary
             containerNumber: isset($data['container_number']) ? (string) $data['container_number'] : null,
             containerCount: (int) ($data['container_count'] ?? 0),
             carrier: isset($data['carrier']) ? CarrierRef::fromArray((array) $data['carrier']) : null,
-            status: ShipmentStatus::from((string) $data['status']),
+            status: ShipmentStatus::tryFrom((string) ($data['status'] ?? '')) ?? ShipmentStatus::New,
             route: isset($data['route']) ? Route::fromArray((array) $data['route']) : null,
             tokens: array_map('strval', (array) ($data['tokens'] ?? [])),
             creator: Creator::fromArray((array) ($data['creator'] ?? [])),
